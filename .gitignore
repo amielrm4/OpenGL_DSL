@@ -433,3 +433,20 @@ FodyWeavers.xsd
 !ProyectoDePrueba/freeglut/
 !ProyectoDePrueba/freeglut/bin/
 !ProyectoDePrueba/freeglut/bin/**
+
+# --- Python ---
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+
+# --- Salida de compilación (por si VS genera fuera de Debug/Release) ---
+x64/
+x86/
+
+# --- Exportaciones de la herramienta ---
+export/
