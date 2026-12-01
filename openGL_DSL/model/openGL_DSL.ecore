@@ -129,9 +129,11 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="MbR" eSuperTypes="#//IndexMesh">
     <eOperations name="generateIndexMbR" eType="#//MbR">
-      <eParameters name="n" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
-      <eParameters name="m" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+      <eParameters name="mm" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+      <eParameters name="nn" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
       <eParameters name="perfil" eType="#//vec3"/>
+      <eParameters name="rw" eType="#//GLuint"/>
+      <eParameters name="rh" eType="#//GLuint"/>
     </eOperations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="n" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="m" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
@@ -164,7 +166,7 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PoligonoRegular" eSuperTypes="#//Abs_Entity">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="NumVertices" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
-        defaultValueLiteral="0"/>
+        defaultValueLiteral="3"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="Radio" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="Rellenar" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
   </eClassifiers>

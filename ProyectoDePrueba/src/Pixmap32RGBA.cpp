@@ -1,6 +1,6 @@
 #include "PixMap32RGBA.h"
 #include <fstream>
-#include <exception>
+#include <stdexcept>  // TFG: <stdexcept> en lugar de <exception> para poder usar std::runtime_error
 //using namespace std;
 //---------------------------------------------------------------------------
 
@@ -164,7 +164,8 @@ void PixMap32RGBA::reserve(GLsizei width, GLsizei height) // throw(std::exceptio
       }
       catch(std::bad_alloc &) 
 	  {
-        throw std::exception("PixMap32RGBA::reserve() ERROR: Could not allocate memory (bad_alloc)"); 
+        // TFG: std::exception(const char*) es una extensión de MSVC; ISO C++ y g++ exigen std::runtime_error
+        throw std::runtime_error("PixMap32RGBA::reserve() ERROR: Could not allocate memory (bad_alloc)"); 
       }
   }   
 }

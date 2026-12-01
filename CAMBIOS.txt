@@ -1,0 +1,21 @@
+CAMBIOS RESPECTO AL REPOSITORIO ORIGINAL (https://github.com/TFG-2025-26/OpenGL_DSL)
+
+- ProyectoDePrueba/src/Pixmap32RGBA.cpp:3 | openGL_acceleo_impl/output/Pixmap32RGBA.cpp:3 (#include <exception> -> #include <stdexcept> )
+    - std::runtime_error se declara en <stdexcept>, no en <exception>
+- ProyectoDePrueba/src/Pixmap32RGBA.cpp:167 | openGL_acceleo_impl/output/Pixmap32RGBA.cpp:167 (std::exception("...") -> std::runtime_error("...") )
+    - std::exception(const char*) es una extensión de MSVC; ISO C++ y g++ no la aceptan
+
+- ProyectoDePrueba/src/Mesh.cpp:91 (angsep = 360 / num -> angsep = 360.0f / num)
+    - 360/num truncaba el paso angular a grados enteros; con n=7 el polígono cerraba en 357°
+- ProyectoDePrueba/src/Mesh.cpp:296 (theta = i * 360 / nn -> theta = i * 360.0 / nn)
+    - división entera; sin efecto con nn=40, pero truncaría con cualquier nn que no divida 360
+
+- openGL_acceleo_impl/output/Mesh.cpp:91 (angsep = 360 / num -> angsep = 360.0f / num)
+    - mantener sincronizada la copia idéntica del runtime en output/
+- openGL_acceleo_impl/output/Mesh.cpp:296 (theta = i * 360 / nn -> theta = i * 360.0 / nn)
+    - mantener sincronizada la copia idéntica del runtime en output/
+
+- openGL_DSL/model/openGL_DSL.ecore:131-140 (generateIndexMbR: parámetros n, m, perfil -> mm, nn, perfil, rw, rh)
+    - la firma real de Mesh.h tiene cinco parámetros; el metamodelo declaraba tres
+- openGL_DSL/model/openGL_DSL.ecore:171-176 (NumVertices: defaultValueLiteral 0 -> 3)
+    - un polígono nuevo sin tocar el campo generaba 360/0 en C++

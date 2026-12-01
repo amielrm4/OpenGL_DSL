@@ -88,7 +88,7 @@ Mesh::generateRegularPolygon(GLuint num, GLdouble r, GLuint primitive, GLuint rw
 {
 	// variables
 	int auxnum = num;
-	float alfa = 90.0, angsep = 360 / num;
+	float alfa = 90.0, angsep = 360.0f / num;  // TFG: paso angular en coma flotante (360/num lo truncaba a grados enteros)
 
 	Mesh* mesh = new Mesh();
 
@@ -293,7 +293,7 @@ MbR::generateIndexMbR(int mm, int nn, glm::dvec3* perfil, GLuint rw, GLuint rh) 
 
 	for (int i = 0; i <= nn; i++) {
 		// Generar la muestra i- ésima de vértices
-		GLdouble theta = i * 360 / nn;
+		GLdouble theta = i * 360.0 / nn;  // TFG: división en coma flotante (i*360/nn truncaba si nn no divide 360)
 		GLdouble c = cos(radians(theta));
 		GLdouble s = sin(radians(theta));
 		for (int j = 0; j < mm; j++) {
